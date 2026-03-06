@@ -4,8 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>外送避雷地圖 (雲端版)</title>
+
+	<script>
+  // 設定你的專屬密碼 (可以改成你喜歡的，例如你的生日或手機後四碼)
+  const MY_PASSWORD = "0726"; 
+
+  function checkAuth() {
+    const userEntry = prompt("🔒 這是私人群組地圖，請輸入密碼：");
     
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    if (userEntry === MY_PASSWORD) {
+      alert("密碼正確，歡迎使用！");
+    } else {
+      alert("密碼錯誤，即將離開頁面。");
+      // 密碼錯了就送他去 Google
+      window.location.href = "https://www.google.com";
+    }
+  }
+
+  // 網頁一載入就執行檢查
+  checkAuth();
+</script>
+	
+     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <style>
         /* 基礎設定 */
@@ -514,4 +534,5 @@
     loadData();
 </script>
 </body>
+
 </html>
